@@ -1,0 +1,155 @@
+{
+  "version": "1.0.0",
+  "as_of": "2026-10-08",
+  "data_status": "STALE_BY_DESIGN",
+  "warning": "★ 本文件内的具体数字是打包时的快照，会随各地政策调整而过期。最低工资标准由省级人社部门每年公布，社保基数上下限每年7月调整。使用 analyze_salary 前请先调用 refresh_salary_benchmark 或手动核对当地最新标准。任何以本文件数字直接得出的『低于最低工资』结论都必须标注 verify_needed=true，不得当作定论。",
+
+  "minimum_wage_monthly": {
+    "note": "月最低工资标准（第一档，全日制）。单位：元/月。source 为该数值的公布依据，as_of 为生效日期。",
+    "entries": [
+      { "city": "上海", "province": "上海市", "amount": 2690, "as_of": "2023-07-01", "source": "上海市人力资源和社会保障局", "verify_needed": true },
+      { "city": "北京", "province": "北京市", "amount": 2420, "as_of": "2023-09-01", "source": "北京市人力资源和社会保障局", "verify_needed": true },
+      { "city": "深圳", "province": "广东省", "amount": 2360, "as_of": "2023-08-01", "source": "深圳市人力资源和社会保障局", "verify_needed": true },
+      { "city": "广州", "province": "广东省", "amount": 2300, "as_of": "2021-12-01", "source": "广东省人民政府（一类地区）", "verify_needed": true },
+      { "city": "天津", "province": "天津市", "amount": 2320, "as_of": "2023-09-01", "source": "天津市人力资源和社会保障局", "verify_needed": true },
+      { "city": "南京", "province": "江苏省", "amount": 2490, "as_of": "2024-01-01", "source": "江苏省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "苏州", "province": "江苏省", "amount": 2490, "as_of": "2024-01-01", "source": "江苏省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "杭州", "province": "浙江省", "amount": 2490, "as_of": "2024-01-01", "source": "浙江省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "宁波", "province": "浙江省", "amount": 2280, "as_of": "2024-01-01", "source": "浙江省人力资源和社会保障厅（二类）", "verify_needed": true },
+      { "city": "济南", "province": "山东省", "amount": 2200, "as_of": "2023-10-01", "source": "山东省人力资源和社会保障厅（一档）", "verify_needed": true },
+      { "city": "青岛", "province": "山东省", "amount": 2200, "as_of": "2023-10-01", "source": "山东省人力资源和社会保障厅（一档）", "verify_needed": true },
+      { "city": "武汉", "province": "湖北省", "amount": 2210, "as_of": "2024-02-01", "source": "湖北省人力资源和社会保障厅（一档）", "verify_needed": true },
+      { "city": "成都", "province": "四川省", "amount": 2100, "as_of": "2022-04-01", "source": "四川省人力资源和社会保障厅（第一档）", "verify_needed": true },
+      { "city": "重庆", "province": "重庆市", "amount": 2100, "as_of": "2022-04-01", "source": "重庆市人力资源和社会保障局（第一档）", "verify_needed": true },
+      { "city": "郑州", "province": "河南省", "amount": 2100, "as_of": "2024-01-01", "source": "河南省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "长沙", "province": "湖南省", "amount": 2100, "as_of": "2023-10-01", "source": "湖南省人力资源和社会保障厅（一档）", "verify_needed": true },
+      { "city": "合肥", "province": "安徽省", "amount": 2060, "as_of": "2023-03-01", "source": "安徽省人力资源和社会保障厅（一档）", "verify_needed": true },
+      { "city": "福州", "province": "福建省", "amount": 2030, "as_of": "2023-04-01", "source": "福建省人力资源和社会保障厅（一档）", "verify_needed": true },
+      { "city": "厦门", "province": "福建省", "amount": 2030, "as_of": "2023-04-01", "source": "福建省人力资源和社会保障厅（一档）", "verify_needed": true },
+      { "city": "西安", "province": "陕西省", "amount": 2160, "as_of": "2023-05-01", "source": "陕西省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "沈阳", "province": "辽宁省", "amount": 1910, "as_of": "2022-05-01", "source": "辽宁省人力资源和社会保障厅（一档）", "verify_needed": true },
+      { "city": "大连", "province": "辽宁省", "amount": 1910, "as_of": "2022-05-01", "source": "辽宁省人力资源和社会保障厅（一档）", "verify_needed": true },
+      { "city": "石家庄", "province": "河北省", "amount": 2200, "as_of": "2023-07-01", "source": "河北省人力资源和社会保障厅（第一档）", "verify_needed": true },
+      { "city": "南昌", "province": "江西省", "amount": 1870, "as_of": "2022-04-01", "source": "江西省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "昆明", "province": "云南省", "amount": 1900, "as_of": "2023-10-01", "source": "云南省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "南宁", "province": "广西壮族自治区", "amount": 1810, "as_of": "2023-11-01", "source": "广西壮族自治区人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "贵阳", "province": "贵州省", "amount": 1890, "as_of": "2023-02-01", "source": "贵州省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "太原", "province": "山西省", "amount": 1980, "as_of": "2023-01-01", "source": "山西省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "哈尔滨", "province": "黑龙江省", "amount": 1910, "as_of": "2023-04-01", "source": "黑龙江省人力资源和社会保障厅（第一档）", "verify_needed": true },
+      { "city": "长春", "province": "吉林省", "amount": 1920, "as_of": "2023-01-01", "source": "吉林省人力资源和社会保障厅（第一档）", "verify_needed": true },
+      { "city": "兰州", "province": "甘肃省", "amount": 1820, "as_of": "2023-04-01", "source": "甘肃省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "乌鲁木齐", "province": "新疆维吾尔自治区", "amount": 1900, "as_of": "2023-01-01", "source": "新疆维吾尔自治区人力资源和社会保障厅（第一档）", "verify_needed": true },
+      { "city": "呼和浩特", "province": "内蒙古自治区", "amount": 1980, "as_of": "2023-01-01", "source": "内蒙古自治区人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "海口", "province": "海南省", "amount": 1830, "as_of": "2023-12-01", "source": "海南省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "银川", "province": "宁夏回族自治区", "amount": 1950, "as_of": "2023-02-01", "source": "宁夏回族自治区人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "西宁", "province": "青海省", "amount": 1880, "as_of": "2023-01-01", "source": "青海省人力资源和社会保障厅（一类）", "verify_needed": true },
+      { "city": "拉萨", "province": "西藏自治区", "amount": 1850, "as_of": "2023-01-01", "source": "西藏自治区人力资源和社会保障厅（一类）", "verify_needed": true }
+    ]
+  },
+
+  "minimum_wage_hourly": {
+    "note": "小时最低工资标准（非全日制用工）。判断小时工/兼职是否被压薪的标尺。",
+    "entries": [
+      { "city": "北京", "amount": 26.4, "as_of": "2023-09-01", "verify_needed": true },
+      { "city": "上海", "amount": 24.0, "as_of": "2023-07-01", "verify_needed": true },
+      { "city": "深圳", "amount": 22.2, "as_of": "2023-08-01", "verify_needed": true },
+      { "city": "天津", "amount": 24.0, "as_of": "2023-09-01", "verify_needed": true },
+      { "city": "杭州", "amount": 24.0, "as_of": "2024-01-01", "verify_needed": true }
+    ]
+  },
+
+  "social_insurance_rates": {
+    "note": "个人缴纳比例全国基本统一；单位缴纳比例各地有差异。用于反推『到手工资是否合理』和『社保基数是否按实际工资缴』。",
+    "employee_rates": {
+      "pension": 0.08,
+      "medical": 0.02,
+      "unemployment": 0.005,
+      "work_injury": 0.0,
+      "maternity": 0.0,
+      "total": 0.105
+    },
+    "employer_rates_range": {
+      "pension": [0.14, 0.20],
+      "medical": [0.05, 0.10],
+      "unemployment": [0.005, 0.008],
+      "work_injury": [0.002, 0.019],
+      "maternity": [0.005, 0.01],
+      "typical_total": 0.28
+    },
+    "housing_fund_rate_range": [0.05, 0.12],
+    "individual_income_tax": {
+      "threshold": 5000,
+      "note": "综合所得月度预扣起征点5000元；年度汇算清缴。专项附加扣除（子女教育、赡养老人、住房贷款利息/租金、继续教育、大病医疗、3岁以下婴幼儿照护）会进一步降低应纳税额。",
+      "brackets_annual": [
+        { "up_to": 36000, "rate": 0.03, "quick_deduction": 0 },
+        { "up_to": 144000, "rate": 0.10, "quick_deduction": 2520 },
+        { "up_to": 300000, "rate": 0.20, "quick_deduction": 16920 },
+        { "up_to": 420000, "rate": 0.25, "quick_deduction": 31920 },
+        { "up_to": 660000, "rate": 0.30, "quick_deduction": 52920 },
+        { "up_to": 960000, "rate": 0.35, "quick_deduction": 85920 },
+        { "above": 960000, "rate": 0.45, "quick_deduction": 181920 }
+      ]
+    },
+    "detection_hints": [
+      "到手工资 ≈ 税前 × (1 - 10.5% - 个税)。若到手明显高于此值，可能是社保按最低基数缴或工资拆分避税。",
+      "公积金缴存额 = 基数 × (个人比例 + 单位比例)，比例应在 5%~12% 之间。个人扣款远低于税前工资 5% 说明基数被压低。",
+      "『工资走私人账户』『一部分现金发放』『以报销名义发放』都是拆分避税的典型手法，会直接导致社保基数、经济补偿金基数、贷款额度全部受损。"
+    ]
+  },
+
+  "salary_percentile_framework": {
+    "note": "★ 本技能不自带薪资行情数据——任何写死的『某岗位应得多少』都会过期且误导。此框架定义如何从用户输入或外部数据源（OfferShow/脉脉薪资/职友集/Glassdoor/猎聘报告）构建基准，并给出判断规则。",
+    "how_to_build_benchmark": {
+      "steps": [
+        "1. 让用户提供目标岗位、城市、工作年限；有 offer 数字更好",
+        "2. 通过 sources 层从 OfferShow / 脉脉 / 职友集 / Glassdoor 收集同岗位同城市的薪资样本",
+        "3. 样本 ≥5 条才计算分位数；<5 条只报告『样本不足，无法判定』，不编造区间",
+        "4. 用 compute_percentile 得到 P25/P50/P75，把用户 offer 落位",
+        "5. 结合 minimum_wage 与 social_insurance_rates 反推到手，判断实际购买力"
+      ],
+      "insufficient_sample_rule": "样本不足时必须显式返回 insufficient_data=true，禁止用行业常识填充数字"
+    },
+    "verdict_rules": [
+      { "code": "far_below_market", "condition": "offer < P25 × 0.85", "level": "high_risk",
+        "message": "显著低于市场下四分位，属恶意压低薪水的典型特征。除非你能确认这是行业性普遍现象，否则应视为压薪。" },
+      { "code": "below_market", "condition": "P25 × 0.85 <= offer < P50", "level": "medium_risk",
+        "message": "低于市场中位数。需要追问：是否有年终奖/期权/补贴等未在月薪中体现的部分，以及调薪机制。" },
+      { "code": "at_market", "condition": "P50 <= offer <= P75", "level": "normal",
+        "message": "处于市场合理区间。" },
+      { "code": "above_market", "condition": "offer > P75", "level": "positive",
+        "message": "高于市场。注意：显著溢价有时是为高风险岗位（长工时、高离职率、经营困难）支付的补偿，需与工时和稳定性证据交叉判断。" },
+      { "code": "suspiciously_high", "condition": "offer > P75 × 1.8", "level": "warn",
+        "message": "★ 远高于市场且与岗位描述不匹配时，优先考虑虚假招聘/薪资虚标/招转培，而非运气好。" },
+      { "code": "below_minimum_wage", "condition": "monthly < local_minimum_wage", "level": "illegal",
+        "message": "★ 低于当地最低工资标准，直接违法（《劳动法》第48条）。可投诉劳动监察。" }
+    ],
+    "probation_rules": [
+      { "check": "试用期工资 < 约定工资 × 80%", "violation": true, "basis": "labor_contract_law_20" },
+      { "check": "试用期工资 < 当地最低工资", "violation": true, "basis": "labor_contract_law_20" },
+      { "check": "试用期无薪 / 试岗无薪", "violation": true, "basis": "labor_law_50" }
+    ],
+    "structure_red_flags": {
+      "note": "薪资结构本身的风险信号，即使总额不低也可能有问题。",
+      "flags": [
+        { "pattern": "底薪极低 + 高提成", "risk": "提成规则由公司单方解释，实际到手不可控；且经济补偿金基数按底薪算会被压低", "severity": "medium" },
+        { "pattern": "绩效占比 > 40%", "risk": "绩效工资可由考核随意扣减，等于把固定薪资变成浮动", "severity": "high" },
+        { "pattern": "薪资拆分发放（一部分走私人账户/报销）", "risk": "社保基数、公积金、经济补偿金、个税抵扣全部受损", "severity": "high" },
+        { "pattern": "口头承诺年终奖，不写入合同", "risk": "无法主张，实践中常被取消", "severity": "high" },
+        { "pattern": "13薪写成『视公司经营情况发放』", "risk": "等于没有承诺", "severity": "medium" },
+        { "pattern": "期权/股票占大头且无行权细则", "risk": "未上市公司期权流动性为零，离职常作废", "severity": "high" },
+        { "pattern": "薪资面议且拒绝给区间", "risk": "面试后期才压价的常见前置动作", "severity": "medium" },
+        { "pattern": "入职后要求签『薪酬确认单』低于 offer", "risk": "以入职为要挟降薪，属变相压薪", "severity": "high" }
+      ]
+    },
+    "cost_of_living_multiplier": {
+      "note": "跨城市对比时的粗略生活成本系数（以二线城市=1.0 为基准）。仅用于横向对比排序，不可用于精确计算。",
+      "values": { "上海": 1.45, "北京": 1.45, "深圳": 1.40, "杭州": 1.25, "广州": 1.20, "南京": 1.15, "苏州": 1.15, "宁波": 1.10, "成都": 1.00, "武汉": 1.00, "西安": 0.95, "长沙": 0.95, "重庆": 0.95, "郑州": 0.90, "合肥": 0.90, "福州": 0.95, "厦门": 1.10, "青岛": 0.95, "济南": 0.90, "天津": 1.00, "沈阳": 0.85, "大连": 0.90, "昆明": 0.85, "default": 1.00 },
+      "verify_needed": true
+    }
+  },
+
+  "user_benchmarks": {
+    "note": "★ 用户自行维护的薪资基准（refresh_salary_benchmark / update_salary_benchmark 工具写入这里）。优先级高于内置快照。",
+    "entries": []
+  }
+}

@@ -1,0 +1,239 @@
+{
+  "name": "employer-vetting",
+  "version": "1.5.1",
+  "description": "雇主背调 Skill 配置。所有凭证只走环境变量，本文件不落任何密钥。",
+  "paths": {
+    "data_dir": null,
+    "export_dir": null,
+    "env_data_dir": "EMPLOYER_VETTING_DATA_DIR",
+    "env_export_dir": "EMPLOYER_VETTING_EXPORT_DIR",
+    "note": "留空则运行期台账落系统临时目录；只读知识库在 references/，绝不写回技能包。"
+  },
+  "network": {
+    "rate_limit_min": 2.0,
+    "rate_limit_max": 6.0,
+    "timeout": 20,
+    "max_retries": 2,
+    "retry_backoff": 1.8,
+    "proxy": null,
+    "cache_max_age_days": 7,
+    "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36",
+    "raise_on_block": false,
+    "note": "请求间隔随机化在 min~max 秒之间。raise_on_block=true 时命中反爬页直接抛错，默认 false 走静默降级。"
+  },
+  "mcp_bridge": {
+    "enabled": true,
+    "sources_file": "mcp_sources.json",
+    "handshake_timeout": 15,
+    "call_timeout": 60,
+    "max_reconnects": 2,
+    "cache_ttl_seconds": 1800,
+    "env_command_prefix": "EMPLOYER_VETTING_MCP_COMMAND",
+    "env_name": "EMPLOYER_VETTING_MCP_NAME",
+    "env_passthrough_prefix": "EMPLOYER_VETTING_MCP_ENV_",
+    "note": "★ 第①层：外部 MCP 桥。在 data/mcp_sources.json 或用环境变量注册任意招聘/社媒/工商类 MCP Server，桥会自动发现工具并按名称关键词路由。未配置时静默跳过，不影响其他层。"
+  },
+  "routing_keywords": {
+    "note": "mcp_bridge 按外部工具名的关键词把请求路由到对应维度。命中任一关键词即视为该维度可用工具。",
+    "recruitment": [
+      "boss",
+      "zhipin",
+      "liepin",
+      "lagou",
+      "zhilian",
+      "51job",
+      "job",
+      "recruit",
+      "hire",
+      "position",
+      "招聘",
+      "岗位"
+    ],
+    "review": [
+      "review",
+      "comment",
+      "rating",
+      "kanzhun",
+      "jobui",
+      "glassdoor",
+      "点评",
+      "评价",
+      "评分"
+    ],
+    "social": [
+      "weibo",
+      "xiaohongshu",
+      "redbook",
+      "douyin",
+      "tiktok",
+      "kuaishou",
+      "bilibili",
+      "wechat",
+      "weixin",
+      "social",
+      "post",
+      "微博",
+      "小红书",
+      "抖音",
+      "快手",
+      "微信",
+      "公众号"
+    ],
+    "forum": [
+      "zhihu",
+      "v2ex",
+      "douban",
+      "tieba",
+      "nowcoder",
+      "reddit",
+      "forum",
+      "知乎",
+      "论坛",
+      "贴吧",
+      "牛客"
+    ],
+    "authoritative": [
+      "qichacha",
+      "tianyancha",
+      "aiqicha",
+      "gsxt",
+      "court",
+      "wenshu",
+      "judgment",
+      "lawsuit",
+      "company",
+      "enterprise",
+      "business",
+      "工商",
+      "司法",
+      "裁判",
+      "企业"
+    ],
+    "arbitration": [
+      "arbitration",
+      "labor_dispute",
+      "lawsuit",
+      "judgment",
+      "仲裁",
+      "劳动争议",
+      "判决"
+    ],
+    "search": [
+      "search",
+      "web",
+      "google",
+      "bing",
+      "baidu",
+      "sogou",
+      "serp",
+      "搜索"
+    ]
+  },
+  "scoring": {
+    "taxonomy_file": "risk_taxonomy.json",
+    "k": 0.55,
+    "critical_multiplier": 1.2,
+    "min_confidence_to_count": 0.3,
+    "corroboration_threshold": 3,
+    "note": "维度分 = 100 × (1 - exp(-k × Σ置信度加权命中))。低于 min_confidence_to_count 的证据不计入评分但仍会展示在报告里。"
+  },
+  "report": {
+    "default_formats": [
+      "dialog",
+      "markdown"
+    ],
+    "default_output_dir": null,
+    "include_legal_basis": true,
+    "include_remedy_channels": true,
+    "include_evidence_appendix": true,
+    "include_interview_questions": true,
+    "max_evidence_per_dimension": 12,
+    "language": "zh",
+    "note": "dialog = 直接在对话框里渲染分级摘要；markdown/html/csv 写文件。二进制产物一律落临时目录。"
+  },
+  "compare": {
+    "max_companies": 20,
+    "default_dimensions": [
+      "wage_arrears",
+      "overtime_996",
+      "abuse_oppression",
+      "malicious_layoff",
+      "risk_transfer",
+      "labor_arbitration",
+      "hr_scheme_theft",
+      "fake_recruitment",
+      "social_insurance_gap",
+      "contract_violation",
+      "management_chaos",
+      "business_risk"
+    ],
+    "timeline_buckets": [
+      "0-6月",
+      "6-12月",
+      "1-2年",
+      "2-3年",
+      "3年以上"
+    ],
+    "note": "横向对比按维度打分排名；纵向对比按发布时间分桶看趋势（恶化/改善/稳定）。"
+  },
+  "anti_fabrication": {
+    "enabled": true,
+    "note": "★ 硬规则：证据不足时禁止编造结论。",
+    "rules": [
+      "每条结论必须挂至少一条 Evidence，并给出 source/url/collected_at。",
+      "无证据的维度标记 insufficient_data=true，评分记 0 而非猜测值，报告里显示『未检出信号（不等于没有问题）』。",
+      "薪资分位数样本 <5 条时不输出区间，只报 insufficient_data。",
+      "内置最低工资快照一律标 verify_needed=true，不得据此下『违法』定论。",
+      "抓取失败、反爬拦截、MCP 未配置都必须如实回报 blocked/unavailable，不得返回空结果冒充『没有问题』。",
+      "正负面表述必须做否定窗口检查（『不加班』不能计为加班证据）。",
+      "报告只陈述事实与出处，不作人身评价——避免自身陷入名誉权纠纷。"
+    ]
+  },
+  "external_mcps": {
+    "note": "常用外部 MCP 的注册示例（复制到 data/mcp_sources.json 后按需修改）。本技能不自带任何第三方 MCP 二进制。",
+    "examples": [
+      {
+        "name": "招聘平台MCP",
+        "command": "npx -y some-recruitment-mcp",
+        "enabled": false,
+        "categories": [
+          "recruitment",
+          "review"
+        ],
+        "env": {
+          "RECRUIT_TOKEN_ENV": "EMPLOYER_VETTING_MCP_ENV_RECRUIT_TOKEN"
+        }
+      },
+      {
+        "name": "企业信息MCP",
+        "command": "npx -y some-company-info-mcp",
+        "enabled": false,
+        "categories": [
+          "authoritative"
+        ],
+        "env": {
+          "QCC_KEY_ENV": "EMPLOYER_VETTING_MCP_ENV_QCC_KEY"
+        }
+      },
+      {
+        "name": "社媒检索MCP",
+        "command": "python -m some_social_mcp",
+        "enabled": false,
+        "categories": [
+          "social",
+          "forum"
+        ],
+        "env": {}
+      },
+      {
+        "name": "通用网页检索MCP",
+        "command": "npx -y @modelcontextprotocol/server-fetch",
+        "enabled": false,
+        "categories": [
+          "search"
+        ],
+        "env": {}
+      }
+    ]
+  }
+}

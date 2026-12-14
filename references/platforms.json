@@ -1,0 +1,576 @@
+{
+  "version": "1.0.0",
+  "as_of": "2026-10-08",
+  "note": "平台注册表。三层降级架构的第②③层依赖这里：direct_fetch 描述该源是否有可稳定抓取的公开端点；search_templates 生成站内搜索式；deeplink 生成可直接点开的人工核查链接。占位符 {company} {company_encoded} {keyword} {city} {dimension} {industry}。",
+
+  "recruitment": {
+    "boss_zhipin": {
+      "name": "BOSS直聘",
+      "category": "recruitment",
+      "region": "CN",
+      "value": ["在招岗位真实性", "HR活跃度与话术", "薪资虚标比对", "岗位描述与面试落差"],
+      "direct_fetch": false,
+      "block_reason": "登录态 + 签名校验（zp_stoken）+ 滑块风控，无稳定公开端点",
+      "search_templates": [
+        "{company} 怎么样", "{company} 加班", "{company} 拖欠工资", "{company} 裁员",
+        "{company} 面试", "{company} 骗", "{company} 避雷"
+      ],
+      "deeplink": "https://www.zhipin.com/web/geek/job?query={company_encoded}&city=100010000",
+      "mcp_hint": "若已部署第三方 BOSS 直聘 MCP（关键词 boss/zhipin/recruit），mcp_bridge 会按工具名自动路由",
+      "manual_steps": [
+        "搜公司名 → 看岗位是否常年挂着（虚假招聘信号）",
+        "对比 JD 写的薪资区间与你面试时被告知的实际薪资（虚标信号）",
+        "看 HR 回复话术是否要求先提交方案/作品（套方案信号）",
+        "点进公司主页看『工商信息』是否与营业执照一致"
+      ]
+    },
+    "liepin": {
+      "name": "猎聘",
+      "category": "recruitment",
+      "region": "CN",
+      "value": ["中高端岗位薪资锚点", "猎头对公司的真实评价", "组织架构与汇报线"],
+      "direct_fetch": false,
+      "block_reason": "需登录，岗位详情页有加密参数",
+      "search_templates": ["{company} 薪资", "{company} 面试经验", "{company} 评价"],
+      "deeplink": "https://www.liepin.com/zhaopin/?key={company_encoded}",
+      "manual_steps": [
+        "看同岗位在不同公司的薪资中位数，判断是否恶意压低",
+        "留意猎头备注里的『急招』『长期在招』字样"
+      ]
+    },
+    "lagou": {
+      "name": "拉勾",
+      "category": "recruitment",
+      "region": "CN",
+      "value": ["互联网岗位薪资区间", "公司标签与融资阶段"],
+      "direct_fetch": false,
+      "block_reason": "接口需 a_token，反爬严格",
+      "search_templates": ["{company} 面试", "{company} 待遇"],
+      "deeplink": "https://www.lagou.com/wn/zhaopin?kd={company_encoded}",
+      "manual_steps": ["看公司主页的融资阶段与成立时间，交叉验证经营风险"]
+    },
+    "zhilian": {
+      "name": "智联招聘",
+      "category": "recruitment",
+      "region": "CN",
+      "value": ["传统行业岗位覆盖", "企业规模与性质"],
+      "direct_fetch": false,
+      "block_reason": "需登录，列表页动态渲染",
+      "search_templates": ["{company} 招聘", "{company} 评价"],
+      "deeplink": "https://sou.zhaopin.com/?kw={company_encoded}",
+      "manual_steps": []
+    },
+    "job51": {
+      "name": "前程无忧 51job",
+      "category": "recruitment",
+      "region": "CN",
+      "value": ["制造业与二三线城市覆盖", "批量招聘真实性"],
+      "direct_fetch": false,
+      "block_reason": "接口签名，需登录",
+      "search_templates": ["{company} 招聘", "{company} 加班"],
+      "deeplink": "https://we.51job.com/pc/search?keyword={company_encoded}",
+      "manual_steps": ["同一岗位反复出现 = 招不满或挂岗不招"]
+    },
+    "maimai": {
+      "name": "脉脉",
+      "category": "recruitment+forum",
+      "region": "CN",
+      "value": ["匿名区爆料密度最高", "裁员与仲裁一手信息", "在职/离职员工身份相对可信", "薪资真实区间"],
+      "direct_fetch": false,
+      "block_reason": "强制登录 + 接口签名，未登录仅能看到极少内容",
+      "search_templates": [
+        "{company} 怎么样", "{company} 加班", "{company} 裁员", "{company} 拖欠",
+        "{company} PUA", "{company} 面试", "{company} 套方案", "{company} 避雷",
+        "{company} 离职", "{company} 薪资"
+      ],
+      "deeplink": "https://maimai.cn/web/search_center?type=feed&query={company_encoded}",
+      "manual_steps": [
+        "优先看『职言』匿名区，按时间倒序读最近半年的帖子",
+        "带工牌/在职认证的用户发言可信度显著更高",
+        "同一说法被多个不同账号重复 = 强信号，注意记录发帖时间",
+        "警惕明显的公关洗地帖：语言书面、只夸不具体、集中同期出现"
+      ]
+    },
+    "kanzhun": {
+      "name": "看准网",
+      "category": "review",
+      "region": "CN",
+      "value": ["结构化员工点评", "分维度评分（待遇/环境/管理/发展）", "面试评价", "离职原因统计"],
+      "direct_fetch": "partial",
+      "block_reason": "搜索页可访问，详情页部分需登录",
+      "search_templates": ["{company} 点评", "{company} 面试", "{company} 加班"],
+      "deeplink": "https://www.kanzhun.com/gso/?query={company_encoded}",
+      "manual_steps": [
+        "重点看『离职原因』分布与『不推荐』比例",
+        "对每条差评看是否有具体细节（时间、金额、部门），无细节的一律降权",
+        "面试评价里留意『面试让做方案』『试稿』等字样"
+      ]
+    },
+    "jobui": {
+      "name": "职友集",
+      "category": "review",
+      "region": "CN",
+      "value": ["工资统计数据", "招聘趋势", "点评聚合"],
+      "direct_fetch": "partial",
+      "block_reason": "列表可访问，详情页有限流",
+      "search_templates": ["{company} 工资", "{company} 怎么样", "{company} 招聘"],
+      "deeplink": "https://www.jobui.com/cmp?keyword={company_encoded}",
+      "manual_steps": ["用它给出的工资分布与你的 offer 对比，判断是否明显偏低"]
+    },
+    "offershow": {
+      "name": "OfferShow",
+      "category": "review",
+      "region": "CN",
+      "value": ["校招 offer 薪资库", "同岗位横向对比"],
+      "direct_fetch": false,
+      "block_reason": "小程序为主，无公开 Web 端点",
+      "search_templates": ["{company} offer 薪资", "{company} 校招"],
+      "deeplink": "https://www.offershow.cn/search?keyword={company_encoded}",
+      "manual_steps": ["校招必备：同岗位同城市的薪资分位数，直接判断压薪"]
+    }
+  },
+
+  "social_media": {
+    "wechat_mp": {
+      "name": "微信公众号",
+      "category": "social",
+      "region": "CN",
+      "value": ["公司官方口径", "自媒体深度爆料长文", "行业号对裁员/欠薪的报道"],
+      "direct_fetch": "bridge",
+      "block_reason": "搜狗微信可搜但反爬严格；建议复用同目录 wechat-article-scraper 技能",
+      "search_templates": ["{company} 裁员", "{company} 欠薪", "{company} 怎么样", "{company} 离职", "{company} 仲裁"],
+      "deeplink": "https://weixin.sogou.com/weixin?type=2&query={company_encoded}",
+      "bridge_skill": "wechat-article-scraper",
+      "manual_steps": [
+        "官方号看的是『对外话术与内部现实的落差』，不是当作正面证据",
+        "重点找本地媒体号、行业号、法律号对该公司的报道"
+      ]
+    },
+    "weibo": {
+      "name": "微博",
+      "category": "social",
+      "region": "CN",
+      "value": ["突发事件扩散最快", "集体维权与欠薪曝光", "媒体与KOL跟进"],
+      "direct_fetch": "partial",
+      "block_reason": "m.weibo.cn 移动端搜索部分可访问，频繁触发登录墙",
+      "search_templates": ["{company} 欠薪", "{company} 裁员", "{company} 加班", "{company} 维权", "{company} 跑路"],
+      "deeplink": "https://s.weibo.com/weibo?q={company_encoded}",
+      "mobile_deeplink": "https://m.weibo.cn/search?containerid=100103type%3D1%26q%3D{company_encoded}",
+      "manual_steps": [
+        "看是否有员工集体维权帖，以及评论区是否有其他人跟帖印证",
+        "注意区分同名公司，核对认证主体与地域"
+      ]
+    },
+    "xiaohongshu": {
+      "name": "小红书",
+      "category": "social",
+      "region": "CN",
+      "value": ["女性视角职场体验", "面试流程细节", "试用期与辞退经历", "避雷帖"],
+      "direct_fetch": false,
+      "block_reason": "需登录 + x-s 签名，无公开端点",
+      "search_templates": ["{company} 避雷", "{company} 面试", "{company} 加班", "{company} 试用期", "{company} 值得去吗"],
+      "deeplink": "https://www.xiaohongshu.com/search_result?keyword={company_encoded}",
+      "manual_steps": [
+        "搜『{公司名} 避雷』是命中率最高的式子",
+        "评论区常有其他员工补充，价值不低于正文"
+      ]
+    },
+    "douyin": {
+      "name": "抖音",
+      "category": "social",
+      "region": "CN",
+      "value": ["职场博主吐槽视频", "工厂/门店实拍", "评论区爆料"],
+      "direct_fetch": false,
+      "block_reason": "签名（a_bogus/X-Bogus）+ 风控，无公开端点",
+      "search_templates": ["{company} 怎么样", "{company} 加班", "{company} 避雷", "{company} 真实体验"],
+      "deeplink": "https://www.douyin.com/search/{company_encoded}",
+      "manual_steps": ["视频信息密度低，重点看评论区与置顶"]
+    },
+    "kuaishou": {
+      "name": "快手",
+      "category": "social",
+      "region": "CN",
+      "value": ["蓝领与下沉市场用工实况", "工厂流水线实拍"],
+      "direct_fetch": false,
+      "block_reason": "签名校验，无公开端点",
+      "search_templates": ["{company} 打工", "{company} 工厂", "{company} 工资"],
+      "deeplink": "https://www.kuaishou.com/search/video?searchKey={company_encoded}",
+      "manual_steps": ["制造业与劳务岗位优先看这里"]
+    },
+    "bilibili": {
+      "name": "B站",
+      "category": "social",
+      "region": "CN",
+      "value": ["长视频深度吐槽", "校招经验合集", "离职复盘"],
+      "direct_fetch": true,
+      "block_reason": "搜索接口 api.bilibili.com/x/web-interface/search 公开可用（需 buvid cookie）",
+      "api_endpoint": "https://api.bilibili.com/x/web-interface/search/type",
+      "search_templates": ["{company} 怎么样", "{company} 加班", "{company} 面试", "{company} 避雷"],
+      "deeplink": "https://search.bilibili.com/all?keyword={company_encoded}",
+      "manual_steps": ["看播放量高的吐槽视频，评论区的在职员工发言价值高"]
+    },
+    "meipian": {
+      "name": "美篇",
+      "category": "social",
+      "region": "CN",
+      "value": ["企业公关稿与活动报道", "中长文形式的行业内幕"],
+      "direct_fetch": "partial",
+      "block_reason": "文章页公开，站内搜索需登录",
+      "search_templates": ["{company}", "{company} 员工", "{company} 招聘"],
+      "deeplink": "https://www.meipian.cn/search?keyword={company_encoded}",
+      "manual_steps": ["美篇上的公司内容多为正面公关稿，主要用于识别『宣传与实际的落差』"]
+    }
+  },
+
+  "forums": {
+    "zhihu": {
+      "name": "知乎",
+      "category": "forum",
+      "region": "CN",
+      "value": ["长文分析质量最高", "在职/离职员工实名或半实名回答", "行业口碑"],
+      "direct_fetch": "partial",
+      "block_reason": "问题页公开可读，搜索接口需登录",
+      "search_templates": [
+        "在 {company} 工作是种怎样的体验", "{company} 怎么样", "{company} 值得去吗",
+        "{company} 加班严重吗", "{company} 为什么裁员", "{company} 面试"
+      ],
+      "deeplink": "https://www.zhihu.com/search?type=content&q={company_encoded}",
+      "manual_steps": [
+        "『在 XX 工作是种怎样的体验』是知乎最经典的雇主口碑问句",
+        "看高赞回答的作者是否为该公司在职/前员工（个人简介会写）",
+        "注意回答时间，两年前的信息可能已不代表现状"
+      ]
+    },
+    "v2ex": {
+      "name": "V2EX",
+      "category": "forum",
+      "region": "CN",
+      "value": ["互联网技术岗真实评价", "招聘帖与避雷帖", "程序员社区共识"],
+      "direct_fetch": true,
+      "block_reason": "搜索与帖子页公开可读",
+      "api_endpoint": "https://www.v2ex.com/api/topics/search.xml",
+      "search_templates": ["{company}", "{company} 加班", "{company} 欠薪", "{company} 避雷"],
+      "deeplink": "https://www.google.com/search?q=site:v2ex.com+{company_encoded}",
+      "manual_steps": ["技术岗必看，V2EX 上的负面评价通常细节充分"]
+    },
+    "douban": {
+      "name": "豆瓣",
+      "category": "forum",
+      "region": "CN",
+      "value": ["『上班这件事』小组", "文化类公司评价", "女性职场体验"],
+      "direct_fetch": "partial",
+      "block_reason": "小组帖公开，搜索有限流",
+      "search_templates": ["{company} 避雷", "{company} 上班"],
+      "deeplink": "https://www.douban.com/search?q={company_encoded}",
+      "key_groups": ["上班这件事", "社畜茶水间", "辞职倒计时", "今天也在被裁员"],
+      "manual_steps": ["『上班这件事』小组有大量一手吐槽"]
+    },
+    "tieba": {
+      "name": "百度贴吧",
+      "category": "forum",
+      "region": "CN",
+      "value": ["蓝领与地方性企业", "工厂实况", "长期累积的帖子"],
+      "direct_fetch": true,
+      "block_reason": "贴吧公开可读",
+      "search_templates": ["{company}", "{company} 工资", "{company} 加班"],
+      "deeplink": "https://tieba.baidu.com/f/search/res?qw={company_encoded}",
+      "manual_steps": []
+    },
+    "nowcoder": {
+      "name": "牛客网",
+      "category": "forum",
+      "region": "CN",
+      "value": ["校招面经最全", "offer 比较", "笔试真题"],
+      "direct_fetch": "partial",
+      "block_reason": "讨论区公开，搜索接口需登录",
+      "search_templates": ["{company} 面经", "{company} 校招", "{company} offer", "{company} 加班"],
+      "deeplink": "https://www.nowcoder.com/search?type=all&query={company_encoded}",
+      "manual_steps": ["校招必查：面经里会写清面试流程和是否被要求交方案"]
+    },
+    "1point3acres": {
+      "name": "一亩三分地",
+      "category": "forum",
+      "region": "US/CN",
+      "value": ["外企与海外岗", "薪资数据包", "H1B/裁员时间线"],
+      "direct_fetch": "partial",
+      "block_reason": "部分内容需积分/登录",
+      "search_templates": ["{company} 面经", "{company} 裁员", "{company} 薪资"],
+      "deeplink": "https://www.1point3acres.com/bbs/search.php?mod=forum&srchtxt={company_encoded}",
+      "manual_steps": ["外企与出海公司在这里的信息质量远高于国内平台"]
+    },
+    "reddit_glassdoor": {
+      "name": "Glassdoor / Reddit / Blind",
+      "category": "forum",
+      "region": "global",
+      "value": ["外企全球统一评价", "薪资分位数", "CEO 支持率", "离职原因分布"],
+      "direct_fetch": "partial",
+      "block_reason": "Glassdoor 需登录看完整点评；Blind 需企业邮箱认证",
+      "search_templates": ["{company} reviews", "{company} layoff", "{company} work life balance", "{company} salary"],
+      "deeplink": "https://www.glassdoor.com/Reviews/{company_encoded}-Reviews-EJI.htm",
+      "alt_deeplinks": [
+        "https://www.google.com/search?q={company_encoded}+glassdoor+reviews",
+        "https://www.reddit.com/search/?q={company_encoded}",
+        "https://www.teamblind.com/search/{company_encoded}"
+      ],
+      "manual_steps": [
+        "Glassdoor 的 Pros/Cons 结构化程度高，注意筛掉明显的公关好评",
+        "Reddit 的 r/jobs、r/cscareerquestions 常有内部人爆料"
+      ]
+    }
+  },
+
+  "authoritative": {
+    "gsxt": {
+      "name": "国家企业信用信息公示系统",
+      "category": "authoritative",
+      "region": "CN",
+      "official": true,
+      "free": true,
+      "value": ["工商登记基础信息", "经营异常名录", "严重违法失信名单", "行政处罚", "年报（参保人数！）", "股权变更与高管变更"],
+      "direct_fetch": "partial",
+      "block_reason": "有滑块验证，但为官方唯一权威源，值得人工点开",
+      "search_templates": ["{company}"],
+      "deeplink": "https://www.gsxt.gov.cn/corp-query-search-1.html?searchword={company_encoded}",
+      "manual_steps": [
+        "★ 年报里的『参保人数』是判断真实规模的硬指标：招聘说500人但参保只有20人 = 大量劳务外包或不缴社保",
+        "看『经营异常名录』与『严重违法失信名单』",
+        "看『行政处罚』里是否有劳动保障类处罚",
+        "看『股权变更』『主要人员变更』频率，频繁变更是经营风险信号",
+        "核对成立时间：成立不到一年却大量招聘要警惕"
+      ]
+    },
+    "court_document": {
+      "name": "中国裁判文书网",
+      "category": "authoritative",
+      "region": "CN",
+      "official": true,
+      "free": true,
+      "value": ["劳动争议判决书原文（★ 最硬证据）", "案件数量与案由分布", "公司败诉率", "判决认定的事实"],
+      "direct_fetch": false,
+      "block_reason": "需登录且有动态 token，无公开端点",
+      "search_templates": [
+        "{company} 劳动争议", "{company} 劳动合同纠纷", "{company} 追索劳动报酬",
+        "{company} 工伤保险待遇", "{company} 经济补偿金"
+      ],
+      "deeplink": "https://wenshu.court.gov.cn/website/wenshu/181217BMTKHNT2W0/index.html?pageId=&s8=04&s6={company_encoded}",
+      "manual_steps": [
+        "★ 案由筛『劳动争议』，统计案件数量与年度分布 —— 这是判断『大量劳动仲裁』最直接的证据",
+        "看公司作为被告的比例，以及判决结果（是否支持员工诉求）",
+        "判决书会写明加班费、经济补偿金、未签劳动合同二倍工资等具体事实",
+        "注意：仲裁裁决不一定上网，裁判文书网数量是下限而非全貌"
+      ]
+    },
+    "zxgk": {
+      "name": "中国执行信息公开网",
+      "category": "authoritative",
+      "region": "CN",
+      "official": true,
+      "free": true,
+      "value": ["被执行人", "失信被执行人", "限制消费令", "终本案件"],
+      "direct_fetch": false,
+      "block_reason": "有验证码，需人工查询",
+      "search_templates": ["{company}"],
+      "deeplink": "http://zxgk.court.gov.cn/zhzxgk/",
+      "manual_steps": [
+        "查『被执行人』与『失信被执行人』两项",
+        "查『限制消费令』：法定代表人被限高说明公司已无法履行给付义务",
+        "命中失信 = 一票否决级信号"
+      ]
+    },
+    "qichacha": {
+      "name": "企查查",
+      "category": "authoritative",
+      "region": "CN",
+      "official": false,
+      "free": "partial",
+      "value": ["聚合工商+司法+行政+经营信息", "风险预警", "关联公司穿透", "招聘信息聚合"],
+      "direct_fetch": "partial",
+      "block_reason": "未登录可见摘要，完整风险详情需会员",
+      "search_templates": ["{company}"],
+      "deeplink": "https://www.qcc.com/web/search?key={company_encoded}",
+      "manual_steps": [
+        "看『司法风险』标签下的劳动争议数量",
+        "看『关联风险』：母子公司/实控人名下其他公司是否有欠薪记录",
+        "看『经营异常』『行政处罚』『欠税公告』"
+      ]
+    },
+    "tianyancha": {
+      "name": "天眼查",
+      "category": "authoritative",
+      "region": "CN",
+      "official": false,
+      "free": "partial",
+      "value": ["同企查查，互为交叉验证源"],
+      "direct_fetch": "partial",
+      "block_reason": "未登录可见摘要",
+      "search_templates": ["{company}"],
+      "deeplink": "https://www.tianyancha.com/search?key={company_encoded}",
+      "manual_steps": ["两家数据不一致时，以国家企业信用信息公示系统为准"]
+    },
+    "aiqicha": {
+      "name": "爱企查",
+      "category": "authoritative",
+      "region": "CN",
+      "official": false,
+      "free": true,
+      "value": ["百度系，免费信息比企查查/天眼查多"],
+      "direct_fetch": "partial",
+      "block_reason": "接口有签名，页面可读",
+      "search_templates": ["{company}"],
+      "deeplink": "https://aiqicha.baidu.com/s?q={company_encoded}",
+      "manual_steps": ["免费额度最高，建议作为工商侧默认入口"]
+    },
+    "hrs_12333": {
+      "name": "人社部 / 12333 / 劳动保障监察",
+      "category": "authoritative",
+      "region": "CN",
+      "official": true,
+      "free": true,
+      "value": ["★ 重大劳动保障违法行为社会公布", "拖欠农民工工资失信联合惩戒名单", "各地最低工资标准", "仲裁受理渠道"],
+      "direct_fetch": "partial",
+      "block_reason": "各地人社局站点分散，需按城市定位",
+      "search_templates": ["{company} 重大劳动保障违法", "{company} 欠薪 人社局", "{city} 拖欠农民工工资黑名单 {company}"],
+      "deeplink": "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/ldgx/",
+      "alt_deeplinks": [
+        "https://www.12333.gov.cn/portal/index",
+        "https://www.mohrss.gov.cn/xxgk2020/fdzdgknr/zcfg/"
+      ],
+      "manual_steps": [
+        "★ 人社部官网『重大劳动保障违法行为社会公布』每季度发布，直接搜公司名",
+        "查当地人社局官网的『拖欠农民工工资失信联合惩戒对象名单』",
+        "查当地最新月最低工资标准（判断薪资是否违法的直接标尺）",
+        "12333 可电话咨询当地仲裁受理情况，也可在『掌上12333』App 查询"
+      ]
+    },
+    "tax_social": {
+      "name": "税务 / 社保公开信息",
+      "category": "authoritative",
+      "region": "CN",
+      "official": true,
+      "free": true,
+      "value": ["欠税公告", "重大税收违法失信主体", "社保参保情况（工商年报内）"],
+      "direct_fetch": "partial",
+      "block_reason": "各省电子税务局分散",
+      "search_templates": ["{company} 欠税公告", "{company} 重大税收违法", "{company} 社保 欠缴"],
+      "deeplink": "https://www.chinatax.gov.cn/chinatax/n810219/n810744/index.html",
+      "alt_deeplinks": ["https://www.gsxt.gov.cn/index.html"],
+      "manual_steps": [
+        "欠税公告说明公司现金流已经出问题，工资支付顺序在其后",
+        "工商年报的『城镇职工基本养老保险参保人数』是最可靠的用工规模指标"
+      ]
+    }
+  },
+
+  "search_engines": {
+    "note": "第②层实际能跑通的抓取入口。优先用站内限定式，命中率与信噪比都远高于泛搜。",
+    "bing": {
+      "name": "必应",
+      "endpoint": "https://www.bing.com/search",
+      "params": { "q": "{query}", "setlang": "zh-hans" },
+      "direct_fetch": true,
+      "priority": 1
+    },
+    "sogou": {
+      "name": "搜狗",
+      "endpoint": "https://www.sogou.com/web",
+      "params": { "query": "{query}" },
+      "direct_fetch": true,
+      "priority": 2
+    },
+    "baidu": {
+      "name": "百度",
+      "endpoint": "https://www.baidu.com/s",
+      "params": { "wd": "{query}" },
+      "direct_fetch": "partial",
+      "priority": 3,
+      "block_reason": "反爬严格，常需 cookie"
+    },
+    "duckduckgo": {
+      "name": "DuckDuckGo",
+      "endpoint": "https://html.duckduckgo.com/html/",
+      "params": { "q": "{query}" },
+      "direct_fetch": true,
+      "priority": 4,
+      "note": "HTML 版无需 JS，最适合抓取"
+    }
+  },
+
+  "query_recipe": {
+    "note": "按风险维度生成站内限定检索式。这是第③层的核心产物：即使抓不到数据，也给用户一份可直接点开的高质量核查清单。",
+    "templates_by_dimension": {
+      "wage_arrears": [
+        "\"{company}\" 拖欠工资", "\"{company}\" 欠薪", "\"{company}\" 降薪",
+        "\"{company}\" 克扣", "site:maimai.cn \"{company}\" 工资",
+        "site:zhihu.com \"{company}\" 待遇", "\"{company}\" 报销"
+      ],
+      "overtime_996": [
+        "\"{company}\" 996", "\"{company}\" 加班", "\"{company}\" 大小周",
+        "site:maimai.cn \"{company}\" 加班", "site:zhihu.com \"{company}\" 工作强度",
+        "\"{company}\" 凌晨下班"
+      ],
+      "abuse_oppression": [
+        "\"{company}\" PUA", "\"{company}\" 骂人", "\"{company}\" 罚款",
+        "site:maimai.cn \"{company}\" 领导", "\"{company}\" 职场霸凌", "\"{company}\" 画饼"
+      ],
+      "malicious_layoff": [
+        "\"{company}\" 裁员 赔偿", "\"{company}\" N+1", "\"{company}\" 逼退",
+        "\"{company}\" 试用期辞退", "site:maimai.cn \"{company}\" 裁员",
+        "\"{company}\" 违法解除"
+      ],
+      "risk_transfer": [
+        "\"{company}\" 挂名法人", "\"{company}\" 押金", "\"{company}\" 竞业",
+        "\"{company}\" 培训贷", "\"{company}\" 扣押证件", "\"{company}\" 违约金"
+      ],
+      "labor_arbitration": [
+        "\"{company}\" 劳动仲裁", "\"{company}\" 劳动争议 判决",
+        "site:wenshu.court.gov.cn \"{company}\"", "\"{company}\" 被执行人",
+        "\"{company}\" 失信", "\"{company}\" 开庭公告"
+      ],
+      "hr_scheme_theft": [
+        "\"{company}\" 面试 方案", "\"{company}\" 试稿", "\"{company}\" 套方案",
+        "\"{company}\" 笔试 实际业务", "site:nowcoder.com \"{company}\" 面经",
+        "\"{company}\" 无偿试用"
+      ],
+      "fake_recruitment": [
+        "\"{company}\" 虚假招聘", "\"{company}\" 招转培", "\"{company}\" 骗",
+        "\"{company}\" 收费", "\"{company}\" 传销", "\"{company}\" 岗位不符"
+      ],
+      "social_insurance_gap": [
+        "\"{company}\" 社保", "\"{company}\" 公积金 基数", "\"{company}\" 不交社保",
+        "site:maimai.cn \"{company}\" 五险一金"
+      ],
+      "contract_violation": [
+        "\"{company}\" 不签合同", "\"{company}\" 试用期", "\"{company}\" 阴阳合同",
+        "\"{company}\" 劳务派遣"
+      ],
+      "management_chaos": [
+        "\"{company}\" 管理混乱", "\"{company}\" 内斗", "\"{company}\" 频繁换",
+        "site:zhihu.com \"{company}\" 管理"
+      ],
+      "business_risk": [
+        "\"{company}\" 倒闭", "\"{company}\" 资金链", "\"{company}\" 跑路",
+        "\"{company}\" 破产", "\"{company}\" 经营异常", "\"{company}\" 注销"
+      ],
+      "discrimination": [
+        "\"{company}\" 歧视", "\"{company}\" 只要男生", "\"{company}\" 35岁",
+        "\"{company}\" 婚育", "\"{company}\" 怀孕 辞退"
+      ]
+    },
+    "positive_templates": [
+      "\"{company}\" 待遇好", "\"{company}\" 值得去吗", "\"{company}\" 优点",
+      "site:zhihu.com \"{company}\" 体验", "\"{company}\" 年终奖", "\"{company}\" 双休",
+      "\"{company}\" 氛围", "\"{company}\" 成长"
+    ],
+    "general_templates": [
+      "\"{company}\" 怎么样", "\"{company}\" 避雷", "\"{company}\" 离职",
+      "\"{company}\" 员工", "\"{company}\" 评价", "\"{company}\" 面经",
+      "{company} {city} 怎么样"
+    ],
+    "region_industry_templates": [
+      "{city} {industry} 公司 加班 严重", "{city} {industry} 拖欠工资",
+      "{city} {industry} 996 公司 名单", "{city} {industry} 避雷",
+      "site:maimai.cn {city} {industry} 加班", "site:zhihu.com {city} {industry} 公司 推荐",
+      "{city} {industry} 劳动仲裁", "{city} {industry} 公司 待遇 排名"
+    ]
+  }
+}
