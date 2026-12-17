@@ -4,9 +4,9 @@
 
 ![封面：Offer 尽调 · 求职避雷调查官 — Employer Vetting](assets/cover.png)
 
-> **中文** | 接 offer 之前，先给雇主做一次有证据的背调。**Offer 尽调 · 求职避雷调查官**围绕 13 项风险维度与 5 项正面信号，覆盖 17 类单位和 36 个公开渠道；按「外部 MCP → 内置直连 → 人工核查清单」三层采集，逐条标注来源与置信度，给出风险分级、专项分析、面谈反问清单，并可导出 Markdown / HTML / CSV。它不替你做裁决：数据缺失就写数据缺失，缺证据就不下结论，绝不编造数字、日期、案号或法条号。
+> **中文** · Offer 尽调：13 项风险维度 × 17 类用人单位，三层降级取证，每条结论都带出处与置信度，证据不足就直说
 >
-> **English** | **Offer Due Diligence — Job Seeker Risk Investigator** is a source-backed employer vetting skill for job seekers. It assesses 13 risk dimensions and 5 positive signals across 17 employer types and 36 public channels, using three fallback data layers — external MCP bridge, built-in fetchers and a manual verification checklist. Every claim carries a source and a confidence level. Reports add focused analyses, an interview checklist and Markdown / HTML / CSV exports. Missing data is labelled as missing — never turned into a clean verdict or an invented number, date, case ID or law.
+> **English** · Offer due diligence: 13 risk dimensions across 17 employer types, three-tier evidence fallback, every finding with source and confidence — or an honest not enough evidence
 
 **中文** · [⚡ 30 秒上手](#quickstart) · [English ↓](#english) · [下载 ZIP](https://github.com/xiaciyiding24/employer-vetting/releases/latest/download/employer-vetting.zip)
 
