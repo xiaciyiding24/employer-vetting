@@ -18,7 +18,7 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parent.parent
-SERVER = ROOT / "mcp_server.py"
+SERVER = ROOT / "scripts" / "mcp_server.py"
 PASTE = ("测试公司A 面试要我按他们的思路做完整投放方案，交了就说没通过；"
          "常态 22 点才下班，加班费一分钱没有")
 

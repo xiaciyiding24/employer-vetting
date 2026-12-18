@@ -39,6 +39,7 @@ metadata:
   risk_dimensions: 13
   unit_types: 17
   python: "3.9+ stdlib only（requests 仅第②层需要）"
+allowed-tools: Bash, Read, Write, Edit, Glob, Grep, WebFetch, WebSearch
 ---
 
 # Offer 尽调 · 求职避雷调查官
