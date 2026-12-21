@@ -8,6 +8,8 @@
 >
 > **English** · Offer due diligence: 13 risk dimensions across 17 employer types, three-tier evidence fallback, every finding with source and confidence — or an honest not enough evidence
 
+**Start here / 从这里开始** · [⚡ Quickstart / 30 秒上手](#quickstart) · [English](#english) · [Download ZIP / 下载](https://github.com/xiaciyiding24/employer-vetting/releases/latest/download/employer-vetting.zip) · [All 29 Skills / 全部合集](https://github.com/xiaciyiding24/xiaciyiding24)
+
 **中文** · [⚡ 30 秒上手](#quickstart) · [English ↓](#english) · [下载 ZIP](https://github.com/xiaciyiding24/employer-vetting/releases/latest/download/employer-vetting.zip)
 
 <a id="quickstart"></a>
@@ -263,6 +265,13 @@ The `pipeline.run()` example runs offline from pasted text. For an MCP client, s
 - This is desk research: it does not conduct interviews, verify identities, search private records or monitor sources.
 
 ---
+
+
+
+## 使用边界 / Usage boundaries
+
+- **中文**：请先阅读 `SKILL.md` 与仓库内的 `references/`；核验输入、来源、假设与输出，再用于实际决策。涉及外部发送、提交、付款、投资或隐私数据时，最终操作由用户确认。
+- **English**: Read `SKILL.md` and the repository references first. Verify inputs, sources, assumptions and outputs before acting. For external messages, submissions, payments, investments or private data, the user should make the final decision.
 
 ## License / 许可
 
